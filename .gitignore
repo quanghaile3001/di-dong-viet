@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+bower_components/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.dpapi
+*credentials*.json
+*secret*.json
+service-account*.json
+*.token
+
+# Build output
+dist/
+build/
+.next/
+out/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude local settings
+.claude/settings.local.json
