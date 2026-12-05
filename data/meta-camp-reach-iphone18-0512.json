@@ -1,0 +1,110 @@
+{
+    "created_at_vn":  "2026-12-05 08:29:02",
+    "campaign":  {
+                     "id":  "120254081168750613",
+                     "name":  "Apple - iPhone Mới_Reach_iPhone18_Linh_0512"
+                 },
+    "adsets":  [
+                   {
+                       "id":  "120254081168890613",
+                       "name":  "LAL_HCM_Store6km_Full-Gender_20-55"
+                   },
+                   {
+                       "id":  "120254081169330613",
+                       "name":  "ReMKT_HCM_Store6km_Full-Gender_20-55"
+                   },
+                   {
+                       "id":  "120254081169650613",
+                       "name":  "LAL_HN_Store6km_Full-Gender_20-55"
+                   },
+                   {
+                       "id":  "120254081170020613",
+                       "name":  "ReMKT_HN_Store6km_Full-Gender_20-55"
+                   },
+                   {
+                       "id":  "120254081170390613",
+                       "name":  "LAL_MT_Store6km_Full-Gender_20-55"
+                   },
+                   {
+                       "id":  "120254081170840613",
+                       "name":  "ReMKT_MT_Store6km_Full-Gender_20-55"
+                   }
+               ],
+    "ads":  [
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081178480613",
+                    "adset_id":  "120254081170020613"
+                },
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081180190613",
+                    "adset_id":  "120254081168890613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081178250613",
+                    "adset_id":  "120254081170020613"
+                },
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081179700613",
+                    "adset_id":  "120254081169330613"
+                },
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081178090613",
+                    "adset_id":  "120254081170390613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081178940613",
+                    "adset_id":  "120254081169330613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081177850613",
+                    "adset_id":  "120254081170390613"
+                },
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081178860613",
+                    "adset_id":  "120254081169650613"
+                },
+                {
+                    "creative_id":  "1138726792384490",
+                    "name":  "IPHONE_iPhone18ProMax_Video_Dark_0312",
+                    "id":  "120254081177700613",
+                    "adset_id":  "120254081170840613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081178520613",
+                    "adset_id":  "120254081169650613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081177550613",
+                    "adset_id":  "120254081170840613"
+                },
+                {
+                    "creative_id":  "2557794271381723",
+                    "name":  "IPHONE_iPhone18ProMax_Image_Page_0312",
+                    "id":  "120254081177010613",
+                    "adset_id":  "120254081168890613"
+                }
+            ],
+    "errors":  [
+
+               ]
+}
