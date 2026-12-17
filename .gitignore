@@ -39,3 +39,7 @@ desktop.ini
 
 # Claude local settings
 .claude/settings.local.json
+web-src/
+web-src-orig/
+backup/
+__pycache__/
