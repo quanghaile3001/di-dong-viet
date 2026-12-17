@@ -15,9 +15,12 @@ MAX_SIZE = 3 * 1024 * 1024
 count = 0
 
 
+NEVER_PULL = {"config.php", "ai-anthropic-key.php"}   # chua khoa bi mat: khong tai ve, khong doc
+
+
 def skip_file(name):
     low = name.lower()
-    if low.startswith(".env") or "secret" in low or "password" in low:
+    if low.startswith(".env") or "secret" in low or "password" in low or low in NEVER_PULL:
         return True
     ext = os.path.splitext(low)[1] or low
     return ext not in EXTS
@@ -50,9 +53,10 @@ def walk(ftp, remote, depth=0):
 
 
 def main():
-    ftp = ftplib.FTP()
+    ftp = ftplib.FTP_TLS()   # FTPS: ma hoa mat khau va du lieu (server ho tro)
     ftp.connect(HOST, PORT, timeout=60)
     login(ftp, USER)   # mat khau luu ma hoa tren may (tools/ftp_cred.py)
+    ftp.prot_p()
     ftp.encoding = "utf-8"
     print("Dang tai code ve", OUT)
     walk(ftp, "/")

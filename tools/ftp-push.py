@@ -25,13 +25,35 @@ ALLOWED = [
     "assets/ai-assistant.js",
 ]
 DEFAULT = ["assets/ai-assistant.css", "assets/ai-assistant.js"]   # dot sua gan nhat: nut AI goc duoi phai
-FILES = [a for a in ALLOWED if a in sys.argv[1:]] or DEFAULT
+SITE = "https://didongviet-report.io.vn"
+ARGS = [a.replace("\\", "/").removeprefix("web-src/").lstrip("/") for a in sys.argv[1:]]
+_bad = [a for a in ARGS if a not in ALLOWED]
+if _bad:   # truoc day file ngoai ALLOWED bi bo qua am tham va DEFAULT duoc dua len thay -> chan han
+    sys.exit(f"Khong nam trong ALLOWED (them vao truoc): {_bad}")
+FILES = [a for a in ALLOWED if a in ARGS] or DEFAULT
+
+
+def http_status(path: str) -> int:
+    """Ma HTTP, khong theo redirect. 302 (ve trang dang nhap) = PHP chay duoc; 500 = loi."""
+    import urllib.error, urllib.request
+
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    req = urllib.request.Request(SITE + path, headers={"User-Agent": "Mozilla/5.0 (DDV deploy check)"})
+    try:
+        return urllib.request.build_opener(_NoRedirect).open(req, timeout=20).status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except OSError:
+        return 0
 
 
 def main():
-    ftp = ftplib.FTP()
+    ftp = ftplib.FTP_TLS()   # FTPS: ma hoa mat khau va du lieu (server ho tro)
     ftp.connect(HOST, PORT, timeout=60)
     login(ftp, USER)   # mat khau luu ma hoa tren may (tools/ftp_cred.py)
+    ftp.prot_p()
     ftp.encoding = "utf-8"
     bak = ROOT / "backup" / ("ftp-" + time.strftime("%Y%m%d-%H%M%S"))
     for rel in FILES:
@@ -51,6 +73,11 @@ def main():
         print(f"Da dua len: /{rel}")
     ftp.quit()
     print("Xong. Khoi phuc: chep lai file trong", bak)
+    # Kiem tra: trang chu + cac trang PHP o goc vua dua len phai tra 302
+    pages = ["/"] + ["/" + f for f in FILES if f.endswith(".php") and "/" not in f]
+    for p in pages:
+        code = http_status(p)
+        print(f"{SITE}{p} -> {code} {'OK' if code == 302 else 'KIEM TRA LAI (500 = loi PHP, 403 = co the IP bi chan tam)'}")
 
 
 if __name__ == "__main__":
