@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ALLOWED = [
     "privacy.php",          # trang cong khai cho Meta App (18/12/2026)
     "data-deletion.php",
+    "terms.php",
     "app/ai-anthropic-key.php",
     "app/ai-claude.php",
     "app/ai-general.php",
