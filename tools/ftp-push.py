@@ -14,6 +14,8 @@ HOST, PORT, USER = "103.75.187.18", 21, "marketing@warriors.vn"
 ROOT = Path(__file__).resolve().parent.parent
 # Thu tu quan trong: file duoc require (ai-claude, khoa) len truoc ai.php
 ALLOWED = [
+    "privacy.php",          # trang cong khai cho Meta App (18/12/2026)
+    "data-deletion.php",
     "app/ai-anthropic-key.php",
     "app/ai-claude.php",
     "app/ai-general.php",
@@ -21,6 +23,7 @@ ALLOWED = [
     "admin/ai-usage.php",
     "admin/sync.php",
     "app/sync.php",
+    "app/local-store.php",   # 18/12/2026: dong bo Local theo khoang ngay (phai len TRUOC admin/sync.php)
     "assets/ai-assistant.css",
     "assets/ai-assistant.js",
 ]
