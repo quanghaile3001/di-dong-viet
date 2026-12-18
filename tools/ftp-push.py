@@ -78,7 +78,7 @@ def main():
     ftp.quit()
     print("Xong. Khoi phuc: chep lai file trong", bak)
     # Kiem tra: trang chu + cac trang PHP o goc vua dua len phai tra 302
-    pages = ["/"] + ["/" + f for f in FILES if f.endswith(".php") and "/" not in f]
+    pages = ["/"] + ["/" + f[:-4] for f in FILES if f.endswith(".php") and "/" not in f]   # link sach (bo .php); /x.php luon 301
     for p in pages:
         code = http_status(p)
         print(f"{SITE}{p} -> {code} {'OK' if code == 302 else 'KIEM TRA LAI (500 = loi PHP, 403 = co the IP bi chan tam)'}")
